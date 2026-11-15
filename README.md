@@ -18,16 +18,21 @@ A hybrid statistical arbitrage pairs trading architecture that dynamically resca
 ## 📊 Mathematical Architecture
 
 ### 1. Spread Dynamics
+
 $$S_t = Y_t - \gamma X_t$$
+
 Where $\gamma$ is the cointegration hedge ratio derived from total least squares.
 
 ### 2. GARCH(1,1) Conditional Variance Normalization
+
 $$\sigma_t^2 = \omega + \alpha \varepsilon_{t-1}^2 + \beta \sigma_{t-1}^2$$
-$$Z_t^{(v)} = \frac{S_t - \mu_t}{\sigma_t}$$
+
+$$Z_t^{(v)} = \frac{S_t - \mu_s}{\sigma_t}$$
 
 ### 3. Execution Decision Rules
-* **Long Entry:** $Z_t^{(v)} < -2.0$ (and $p\text{-value} < 0.05$)
-* **Short Entry:** $Z_t^{(v)} > +2.0$ (and $p\text{-value} < 0.05$)
+
+* **Long Entry:** $Z_t^{(v)} < -2.0 \quad (\text{and } p\text{-value} < 0.05)$
+* **Short Entry:** $Z_t^{(v)} > +2.0 \quad (\text{and } p\text{-value} < 0.05)$
 * **Exit Target:** $Z_t^{(v)} = 0$ or maximum holding period threshold based on half-life $t_{1/2}$.
 
 ---
@@ -36,14 +41,15 @@ $$Z_t^{(v)} = \frac{S_t - \mu_t}{\sigma_t}$$
 
 ```text
 Vol-Adjusted-Spread-Trader/
-├── .devcontainer/     # Devcontainer configuration for Codespaces
+├── .devcontainer/             # Devcontainer configuration for Codespaces
 ├── .github/
 │   └── workflows/
-│       └── ci.yml     # GitHub Actions automated test workflow
+│       └── ci.yml             # GitHub Actions automated test workflow
 ├── core/
-│   ├── garch_engine.py # GARCH(1,1) likelihood and volatility modules
-│   └── main.py        # Main strategy pipeline execution script
+│   ├── garch_engine.py        # GARCH(1,1) likelihood and volatility modules
+│   └── main.py                # Main strategy pipeline execution script
 ├── tests/
-│   └── test_garch.py  # Automated pytest suite
-├── requirements.txt   # Python dependencies
-└── README.md          # System documentation
+│   └── test_garch.py          # Automated pytest suite
+├── repo_auditor.py            # Static AST analysis governance tool
+├── requirements.txt           # Python dependencies
+└── README.md                  # System documentation
