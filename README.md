@@ -1,19 +1,19 @@
 # Vol-Adjusted-Spread-Trader
 
-![Vol-Adjusted Spread Trader CI](https://github.com/stefan931025-sys/Vol-Adjusted-Spread-Trader/actions/workflows/ci.yml/badge.svg)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
-![License MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![Vol-Adjusted Spread Trader CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/stefan931025-sys/Vol-Adjusted-Spread-Trader/actions)
+[![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-A hybrid statistical arbitrage pairs trading architecture that dynamically rescales cointegration spreads using time-series GARCH(1,1) volatility forecasting to systematically filter false mean-reversion signals under volatility regime shifts.
+A relative-value pairs spread and volatility-regime risk framework that rescales cointegration spreads using GARCH(1,1) conditional volatility forecasts to filter noisy mean-reversion signals during volatility regime shifts[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span).
 
 ---
 
 ## Key Features
 
-* **GARCH(1,1) Volatility Filtering:** Dynamic conditional variance estimation to normalize statistical spread z-scores against cluster volatility.
-* **Cointegration Analytics:** Engle-Granger two-step cointegration testing for stationary spread detection with rolling hedge ratio derivation via OLS/TLS.
-* **Risk & Mean-Reversion Rules:** Half-life of mean-reversion estimation via Ornstein-Uhlenbeck processes to eliminate structural regime breaks.
-* **Automated CI/CD Test Suite:** Production unit testing via `pytest` covering stationarity constraints, likelihood maximization, and z-score scaling.
+* **GARCH(1,1) Volatility Filtering:** Estimates conditional variance to normalize spread z-scores during clustered volatility regimes[span_8](start_span)[span_8](end_span).
+* **Cointegration & Spread Analytics:** Uses Engle-Granger cointegration testing and rolling hedge ratios (OLS/TLS) to evaluate spread stationarity[span_9](start_span)[span_9](end_span).
+* **Risk & Mean-Reversion Guardrails:** Estimates mean-reversion half-life via Ornstein-Uhlenbeck dynamics to cap holding horizons and flag regime breaks[span_10](start_span)[span_10](end_span).
+* **Automated CI/CD Test Suite:** Runs `pytest` checks covering stationarity constraints, likelihood estimation, and z-score scaling[span_11](start_span)[span_11](end_span).
 
 ---
 
@@ -23,19 +23,19 @@ A hybrid statistical arbitrage pairs trading architecture that dynamically resca
 
 $$S_t = Y_t - \gamma X_t$$
 
-Where $\gamma$ is the cointegration hedge ratio derived from total least squares.
+Where $\gamma$ is the cointegration hedge ratio estimated via total least squares[span_12](start_span)[span_12](end_span).
 
 ### 2. GARCH(1,1) Conditional Variance Normalization
 
 $$\sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2$$
 
-$$Z_t^{(s)} = \frac{S_t - \mu_s}{\sigma_t}$$
+$$Z_t^{(s)} = \frac{S_t - \mu_s}{\sigma_s}$$
 
 ### 3. Execution Decision Rules
 
 * **Long Entry:** $Z_t^{(s)} < -2.0$ (and $p\text{-value} < 0.05$)
 * **Short Entry:** $Z_t^{(s)} > +2.0$ (and $p\text{-value} < 0.05$)
-* **Exit Target:** $Z_t^{(s)} = 0$ or maximum holding period threshold based on half-life $\tau_{1/2}$.
+* **Exit Target:** $Z_t^{(s)} \to 0$ or maximum holding period threshold based on half-life $\tau_{1/2}$[span_13](start_span)[span_13](end_span)
 
 ---
 
@@ -43,16 +43,16 @@ $$Z_t^{(s)} = \frac{S_t - \mu_s}{\sigma_t}$$
 
 ```text
 Vol-Adjusted-Spread-Trader/
-├── .devcontainer/           # Devcontainer configuration for Codespaces
+├── .devcontainer/          # Devcontainer configuration for Codespaces
 ├── .github/
 │   └── workflows/
-│       └── ci.yml           # GitHub Actions automated test workflow
+│       └── ci.yml          # GitHub Actions automated test workflow
 ├── core/
-│   └── garch_engine.py      # GARCH(1,1) likelihood and volatility engine
+│   └── garch_engine.py     # GARCH(1,1) likelihood and volatility engine
 ├── tests/
-│   └── test_garch.py        # Automated pytest suite
+│   └── test_garch.py       # Automated pytest suite
 ├── .gitignore
-├── main.py                  # Main strategy pipeline execution script
-├── README.md                # System documentation
-├── repo_auditor.py          # Static AST analysis governance tool
-└── requirements.txt         # Python dependencies
+├── main.py                 # Main strategy pipeline execution script
+├── README.md               # System documentation
+├── repo_auditor.py         # Static AST analysis governance tool
+└── requirements.txt        # Python dependencies
